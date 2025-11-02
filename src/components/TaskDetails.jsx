@@ -3,8 +3,10 @@ import { useParams, Link } from "react-router";
 
 const TaskDetails = () => {
   const { id } = useParams();
+  const idx = id - 1
+    const taskLoad = sampleTasks[idx]
 
-  if (!sampleTasks[id]) {
+  if (!sampleTasks[idx]) {
     return (
       <>
         <p>Error: Invalid Task ID</p>
@@ -17,9 +19,15 @@ const TaskDetails = () => {
     );
   } else {
     return (
-      <p>Sample page</p>
-      //TODO: Display details for task selected
-      //TODO: Back/Home Button
+      <div>
+        <h2>{taskLoad.title}</h2>
+        <p>{taskLoad.description}</p>
+        <Link to="/">
+          <button type="button" id="back">
+            Back
+          </button>
+        </Link>
+      </div>
     );
   }
 };
